@@ -1,0 +1,80 @@
+{
+  "entities": {
+    "Location": {
+      "title": "Food Location",
+      "description": "A food spot in Hai Phong",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Name of the restaurant/stall" },
+        "address": { "type": "string", "description": "Physical address" },
+        "coordinates": { "type": "object", "description": "Latitude and Longitude" },
+        "description": { "type": "string", "description": "Description of the food/place" },
+        "rating": { "type": "number", "description": "Average rating" },
+        "reviewCount": { "type": "integer", "description": "Total number of reviews" },
+        "isFamous": { "type": "boolean", "description": "Whether it's a famous spot from Dept of Tourism" },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"], "description": "Moderation status" },
+        "submittedBy": { "type": "string", "description": "UID of the user who submitted" },
+        "imageUrl": { "type": "string", "description": "Image of the place" },
+        "category": { "type": "string", "description": "Food category (e.g., Banh Da Cua, Bun Cha)" }
+      },
+      "required": ["name", "address", "coordinates", "status"]
+    },
+    "Review": {
+      "title": "User Review",
+      "description": "A review for a food location",
+      "type": "object",
+      "properties": {
+        "locationId": { "type": "string", "description": "ID of the location being reviewed" },
+        "userId": { "type": "string", "description": "UID of the reviewer" },
+        "userName": { "type": "string", "description": "Name of the reviewer" },
+        "rating": { "type": "number", "description": "Rating from 1 to 5" },
+        "comment": { "type": "string", "description": "Review text" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Timestamp of the review" }
+      },
+      "required": ["locationId", "userId", "rating", "createdAt"]
+    },
+    "TrafficReport": {
+      "title": "Traffic Report",
+      "description": "Real-time traffic situation report",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "UID of the reporter" },
+        "coordinates": { "type": "object", "description": "Location of the report" },
+        "type": { "type": "string", "enum": ["heavy", "police", "accident", "clear"], "description": "Type of traffic event" },
+        "description": { "type": "string", "description": "Optional details" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Timestamp" }
+      },
+      "required": ["userId", "coordinates", "type", "createdAt"]
+    },
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Information about a user",
+      "type": "object",
+      "properties": {
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "email": { "type": "string" },
+        "friends": { "type": "array", "items": { "type": "string" }, "description": "List of friend UIDs" }
+      },
+      "required": ["displayName", "email"]
+    }
+  },
+  "firestore": {
+    "/locations/{locationId}": {
+      "schema": "Location",
+      "description": "Collection of food spots"
+    },
+    "/locations/{locationId}/reviews/{reviewId}": {
+      "schema": "Review",
+      "description": "Reviews for a specific location"
+    },
+    "/trafficReports/{reportId}": {
+      "schema": "TrafficReport",
+      "description": "Real-time traffic reports"
+    },
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "User profiles"
+    }
+  }
+}

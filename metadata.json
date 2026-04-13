@@ -1,0 +1,6 @@
+{
+  "name": "Hai Phong Food Tour",
+  "description": "Bản đồ Food Tour Hải Phòng với các địa điểm nổi tiếng, đánh giá từ người dùng và thông tin giao thông thời gian thực.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": []
+}
